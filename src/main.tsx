@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 
 import '@/styles/index.css';
 
-import { App } from '@/app/app';
+import { createAppRouter } from '@/app/app-router';
+import { AppShell } from '@/app/app-shell';
 
 const container = document.getElementById('root');
 
@@ -11,8 +12,10 @@ if (!container) {
   throw new Error('Root element "#root" was not found in index.html');
 }
 
+const router = createAppRouter();
+
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <AppShell router={router} />
   </StrictMode>,
 );

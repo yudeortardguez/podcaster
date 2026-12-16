@@ -11,14 +11,19 @@ const config = {
         jsc: {
           target: 'es2022',
           parser: { syntax: 'typescript', tsx: true },
-          transform: { react: { runtime: 'automatic' } },
+          transform: {
+            react: { runtime: 'automatic' },
+            // React Router checks `import.meta.hot`, which does not exist in CommonJS.
+            optimizer: { globals: { vars: { 'import.meta.hot': 'undefined' } } },
+          },
         },
       },
     ],
   },
-  // MSW depends on a few ESM-only packages: transform those (and any `.mjs`), skip the rest of node_modules.
+  // React Router and some MSW dependencies are ESM-only: transform those (and any `.mjs`),
+  // skip the rest of node_modules.
   transformIgnorePatterns: [
-    '/node_modules/(?!(until-async|rettime|@open-draft/deferred-promise)/).+\\.c?js$',
+    '/node_modules/(?!(react-router|@remix-run/route-pattern|cookie-es|until-async|rettime|@open-draft/deferred-promise)/).+\\.c?js$',
   ],
   moduleNameMapper: {
     '\\.module\\.css$': 'identity-obj-proxy',
