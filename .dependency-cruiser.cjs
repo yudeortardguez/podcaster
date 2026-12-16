@@ -21,6 +21,18 @@ module.exports = {
       to: { couldNotResolve: true },
     },
     {
+      name: 'not-to-dev-dep',
+      comment:
+        'Application code must not import devDependencies (test or build tools), or they end up in the bundle.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: '\\.test\\.tsx?$' },
+      to: {
+        dependencyTypes: ['npm-dev'],
+        dependencyTypesNot: ['type-only'],
+        pathNot: 'node_modules/@types/',
+      },
+    },
+    {
       name: 'ui-is-presentational',
       comment:
         'The ui kit is purely visual: it knows nothing about features, the API, the shell or config.',

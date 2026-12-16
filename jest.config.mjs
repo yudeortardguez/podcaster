@@ -26,7 +26,6 @@ const config = {
     '^@/(.*)$': '<rootDir>/src/$1',
     '^@mocks/(.*)$': '<rootDir>/mocks/$1',
   },
-  clearMocks: true,
   restoreMocks: true,
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/main.tsx', '!src/**/*.d.ts'],
   coverageDirectory: 'coverage',

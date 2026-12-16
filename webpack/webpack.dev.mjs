@@ -1,28 +1,37 @@
 // @ts-check
+/** @import { Configuration as DevServerConfiguration } from 'webpack-dev-server' */
 import { merge } from 'webpack-merge';
 
 import { createCommonConfig, cssLoader } from './webpack.common.mjs';
 
 /**
- * Development build: assets are served unminified and readable (no eval), with source maps
- * and a dev server that falls back to index.html for client-side routes.
+ * Dev server: falls back to index.html so client-side routes survive a reload.
  *
- * @type {import('webpack').Configuration & { devServer: import('webpack-dev-server').Configuration }}
+ * @type {DevServerConfiguration}
  */
-const config = merge(createCommonConfig({ production: false }), {
-  mode: 'development',
-  devtool: 'cheap-module-source-map',
-  output: { filename: '[name].js', chunkFilename: '[name].chunk.js' },
-  module: {
-    rules: [{ test: /\.css$/, use: ['style-loader', cssLoader({ production: false })] }],
-  },
-  optimization: { minimize: false },
-  devServer: {
-    port: 3000,
-    historyApiFallback: true,
-    hot: true,
-    client: { overlay: { errors: true, warnings: false } },
-  },
-});
+const devServer = {
+  port: 3000,
+  historyApiFallback: true,
+  hot: true,
+  client: { overlay: { errors: true, warnings: false } },
+};
+
+/**
+ * Development build: assets are served unminified and readable (no eval), with source maps.
+ *
+ * @type {import('webpack').Configuration & { devServer: DevServerConfiguration }}
+ */
+const config = {
+  ...merge(createCommonConfig({ production: false }), {
+    mode: 'development',
+    devtool: 'cheap-module-source-map',
+    output: { filename: '[name].js', chunkFilename: '[name].chunk.js' },
+    module: {
+      rules: [{ test: /\.css$/, use: ['style-loader', cssLoader({ production: false })] }],
+    },
+    optimization: { minimize: false },
+  }),
+  devServer,
+};
 
 export default config;
