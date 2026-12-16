@@ -1,12 +1,74 @@
-import { describe, expect, it } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, jest } from '@jest/globals';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { createMemoryRouter } from 'react-router';
 
-import { App } from './app';
+import { createAppRoutes } from './app-router';
+import { AppShell } from './app-shell';
 
-describe('App', () => {
-  it('renders the application title', () => {
-    render(<App />);
+function renderApp(path: string, routes = createAppRoutes()) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<AppShell router={router} />);
+  return router;
+}
 
-    expect(screen.getByRole('heading', { name: 'Podcaster' })).toBeInTheDocument();
+const indicator = () => screen.getByRole('status');
+
+describe('App shell', () => {
+  it.each([
+    ['/', 'Podcasts'],
+    ['/podcast/42', 'Podcast 42'],
+    ['/podcast/42/episode/7', 'Episode 7'],
+  ])('renders the view for %s', async (path, heading) => {
+    renderApp(path);
+
+    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+  });
+
+  it('shows the indicator while the view is loading and hides it afterwards', async () => {
+    renderApp('/podcast/42');
+
+    expect(within(indicator()).getByText('Loading')).toBeInTheDocument();
+    await screen.findByRole('heading', { name: 'Podcast 42' });
+    await waitFor(() => {
+      expect(indicator()).toBeEmptyDOMElement();
+    });
+  });
+
+  it('goes back to the main view from the header title without reloading', async () => {
+    const router = renderApp('/podcast/42');
+    await screen.findByRole('heading', { name: 'Podcast 42' });
+
+    await userEvent.click(screen.getByRole('link', { name: 'Podcaster' }));
+
+    expect(await screen.findByRole('heading', { name: 'Podcasts' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  it('shows a not found page with a way back for unknown URLs', async () => {
+    renderApp('/does/not/exist');
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to the podcast list' })).toHaveAttribute(
+      'href',
+      '/',
+    );
+  });
+
+  it('logs view errors and keeps the header visible', async () => {
+    const error = new Error('broken view');
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const Broken = () => {
+      throw error;
+    };
+    const routes = createAppRoutes([{ path: '/', Component: Broken }]);
+
+    renderApp('/', routes);
+
+    expect(
+      await screen.findByRole('heading', { name: 'Something went wrong' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Podcaster' })).toBeInTheDocument();
+    expect(consoleError).toHaveBeenCalledWith('Unexpected error while showing the page', error);
   });
 });
