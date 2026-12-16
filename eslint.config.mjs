@@ -29,7 +29,39 @@ export default defineConfig(
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
       '@typescript-eslint/no-import-type-side-effects': 'error',
       'no-console': 'error',
+      // Storage is only touched by lib/cache, which validates and limits what is stored.
+      'no-restricted-globals': [
+        'error',
+        { name: 'localStorage', message: 'Use the cache from @/lib/cache.' },
+        { name: 'sessionStorage', message: 'Use the cache from @/lib/cache.' },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'window', property: 'localStorage', message: 'Use the cache from @/lib/cache.' },
+        {
+          object: 'window',
+          property: 'sessionStorage',
+          message: 'Use the cache from @/lib/cache.',
+        },
+      ],
+      // Internal links must use <Link> so navigation never reloads the document.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXOpeningElement[name.name="a"] > JSXAttribute[name.name="href"][value.value=/^\\//]',
+          message: 'Use <Link> from react-router for internal links.',
+        },
+      ],
     },
+  },
+  {
+    files: ['src/lib/logger/**/*.{ts,tsx}'],
+    rules: { 'no-console': 'off' },
+  },
+  {
+    files: ['src/lib/cache/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   {
     files: ['**/*.{ts,tsx}'],
