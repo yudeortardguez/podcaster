@@ -66,7 +66,10 @@ export function createCommonConfig({ production }) {
       ],
     },
     plugins: [
-      new HtmlWebpackPlugin({ template: path.join(rootDir, 'public/index.html') }),
+      new HtmlWebpackPlugin({
+        template: path.join(rootDir, 'public/index.html'),
+        favicon: path.join(rootDir, 'public/favicon.svg'),
+      }),
       new ForkTsCheckerWebpackPlugin({
         typescript: { configFile: path.join(rootDir, 'tsconfig.json') },
       }),
