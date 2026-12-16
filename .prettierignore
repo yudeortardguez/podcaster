@@ -1,0 +1,10 @@
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+
+# Local, untracked tool folders (keep shared config folders)
+/.*/
+!/.github/
+!/.husky/

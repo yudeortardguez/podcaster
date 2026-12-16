@@ -1,0 +1,34 @@
+/** @type {import('jest').Config} */
+const config = {
+  // jsdom with the Fetch API globals (Request, Response, TextEncoder…) that MSW needs.
+  testEnvironment: 'jest-fixed-jsdom',
+  roots: ['<rootDir>/src', '<rootDir>/tests'],
+  setupFilesAfterEnv: ['<rootDir>/tests/setup/jest.setup.ts'],
+  transform: {
+    '^.+\\.(t|j)sx?$|^.+\\.mjs$': [
+      '@swc/jest',
+      {
+        jsc: {
+          target: 'es2022',
+          parser: { syntax: 'typescript', tsx: true },
+          transform: { react: { runtime: 'automatic' } },
+        },
+      },
+    ],
+  },
+  // MSW depends on a few ESM-only packages: transform those (and any `.mjs`), skip the rest of node_modules.
+  transformIgnorePatterns: [
+    '/node_modules/(?!(until-async|rettime|@open-draft/deferred-promise)/).+\\.c?js$',
+  ],
+  moduleNameMapper: {
+    '\\.module\\.css$': 'identity-obj-proxy',
+    '\\.css$': '<rootDir>/tests/setup/style-stub.ts',
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^@mocks/(.*)$': '<rootDir>/mocks/$1',
+  },
+  restoreMocks: true,
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/main.tsx', '!src/**/*.d.ts'],
+  coverageDirectory: 'coverage',
+};
+
+export default config;
