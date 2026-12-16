@@ -12,6 +12,7 @@ updates:
       # Major versions not yet supported by the toolchain:
       # typescript-eslint requires TypeScript < 6.1, eslint-plugin-jsx-a11y requires ESLint < 10
       # and MSW 3 is ESM-only, which Jest cannot load without extra setup.
+      # @types/node follows the Node.js major in .nvmrc (24).
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
       - dependency-name: eslint
@@ -19,6 +20,8 @@ updates:
       - dependency-name: '@eslint/js'
         update-types: ['version-update:semver-major']
       - dependency-name: msw
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
     groups:
       production-dependencies:
