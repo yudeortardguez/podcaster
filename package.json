@@ -1,6 +1,6 @@
 {
   "name": "podcaster",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Single page app to browse and listen to the top 100 music podcasts from Apple.",
   "license": "UNLICENSED",
