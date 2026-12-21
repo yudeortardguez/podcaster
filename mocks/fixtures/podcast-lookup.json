@@ -1,0 +1,47 @@
+{
+  "resultCount": 4,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 79687345,
+      "trackId": 79687345,
+      "artistName": "NPR",
+      "collectionName": "NPR Music",
+      "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d5/51/f3/d551f39b-5155-ba29-e9d6-6325099c751c/mza_16349419746751364369.png/600x600bb.jpg",
+      "trackCount": 510
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "collectionId": 79687345,
+      "trackId": 1000807749138,
+      "trackName": "Unpacking NPR Music's song of the year",
+      "releaseDate": "2026-12-16T10:12:00Z",
+      "trackTimeMillis": 1830000,
+      "description": "Behold, the No. 1 song on NPR Music’s list of the best of 2026: “No Le Regales Tu Corazón” by Mon Laferte. It’s a sweeping, heart-wrenching exploration of the ways love can triumph over hardship — and for this week’s episode, NPR Music’s Anamaria Sayre sits down with the Chilean singer and composer to unpack it.\n\nThis podcast episode was produced by Noah Caldwell and Christina Cala. Otis Hart is the executive producer of the NPR Music podcast.\n\nSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.\n\nSee pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.\n\nNPR Privacy Policy",
+      "episodeUrl": "https://prfx.byspotify.com/e/play.podtrac.com/npr-510019/npr.simplecastaudio.com/afbbcc66-ab00-44f2-903d-1a96ab240270/episodes/1496f45f-1534-48a1-8cae-e705005e07ee/audio/256/default.mp3?awCollectionId=afbbcc66-ab00-44f2-903d-1a96ab240270&awEpisodeId=1496f45f-1534-48a1-8cae-e705005e07ee&feed=VUaq3kJJ&t=podcast&e=nx-s1-6080376&p=510019&d=1830&size=58572845"
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "collectionId": 79687345,
+      "trackId": 1000807496503,
+      "trackName": "Listener poll results: Your favorite albums of 2026",
+      "releaseDate": "2026-12-15T10:00:00Z",
+      "trackTimeMillis": 2356000,
+      "description": "We count down the top 10 albums NPR listeners selected in our year-end poll as the best of 2026.\n\nSee the top 50 albums selected in the listener poll, along with NPR Music's picks for the best songs and albums of the year.\n\nTell us what you think with a review on Apple or Spotify wherever you listen to podcasts.\n\nQuestions, comments, suggestions or feedback of any kind always welcome: allsongs@npr.org\n\nSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.\n\nSee pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.\n\nNPR Privacy Policy",
+      "episodeUrl": "https://prfx.byspotify.com/e/play.podtrac.com/npr-510019/npr.simplecastaudio.com/afbbcc66-ab00-44f2-903d-1a96ab240270/episodes/5cd18d59-833e-447a-9ecf-2ff85f65f8d4/audio/256/default.mp3?awCollectionId=afbbcc66-ab00-44f2-903d-1a96ab240270&awEpisodeId=5cd18d59-833e-447a-9ecf-2ff85f65f8d4&feed=VUaq3kJJ&t=podcast&e=nx-s1-6078539&p=510019&d=2356&size=75417457"
+    },
+    {
+      "wrapperType": "podcastEpisode",
+      "kind": "podcast-episode",
+      "collectionId": 79687345,
+      "trackId": 1000806851025,
+      "trackName": "The biggest music stories of 2026",
+      "releaseDate": "2026-12-11T05:32:35Z",
+      "description": "NPR Music has shared its lists of the best songs and albums of 2026, but those recommendations only tell part of the musical story of this year. So for this episode, NPR Music editors Daoud Tyler-Ameen and Sheldon Pearce are joined by critic Ann Powers and reporter Isabella Gomez Sarmiento to unpack the events, controversies and trends that defined 2026.\n\nSome moments felt all-consuming or inescapable: Whether you personally chose Texas or not, Ella Langley’s breakthrough hit dominated the pop charts for months on end. Some of the year’s defining events sent us down rabbit holes or toward vibrant communities that were far from the mainstream — folk music, political activism and concern for sustainability of musicians’ careers all sparked conversations and drew in listeners all year long.\n\nIf there’s one single idea that might come to feel like it defines 2026 in retrospect, it might be the return of the communal experience as the peak realization of the music’s powers. So our panel also shares the moments where we took off our headphones and experienced the joy of hearing something thrilling in a room with other fans. Let’s hope for more of it in 2027.\n\nCredits:Host: Daoud Tyler-AmeenGuests: Sheldon Pearce, Isabella Gomez Sarmiento, Ann PowersProducer: Noah CaldwellEditor: Jacob GanzExecutive Producer: Otis Hart\n\nSupport public media with NPR+ and enjoy perks for over 25 podcasts like this one. This show’s perks include bonus episodes and sponsor-free listening. Learn more at plus.npr.org.\n\nSee pcm.adswizz.com for information about our collection and use of personal data for sponsorship and to manage your podcast sponsorship preferences.\n\nNPR Privacy Policy",
+      "episodeUrl": "https://prfx.byspotify.com/e/play.podtrac.com/npr-510019/npr.simplecastaudio.com/afbbcc66-ab00-44f2-903d-1a96ab240270/episodes/fc2b067c-7912-42e3-af6e-0e6dcd6e41ae/audio/256/default.mp3?awCollectionId=afbbcc66-ab00-44f2-903d-1a96ab240270&awEpisodeId=fc2b067c-7912-42e3-af6e-0e6dcd6e41ae&feed=VUaq3kJJ&t=podcast&e=nx-s1-6072160&p=510019&d=3530&size=112984443"
+    }
+  ]
+}

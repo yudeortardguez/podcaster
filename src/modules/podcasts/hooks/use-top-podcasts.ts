@@ -5,12 +5,12 @@ import { logger } from '@/lib/logger';
 
 import { getTopPodcasts } from '../api/podcasts.api';
 import type { Podcast } from '../models/podcast';
-import { useSetTopPodcasts, useTopPodcastsState } from '../state/podcasts-store';
+import { usePodcastsState, useSetPodcastsState } from '../state/podcasts-store';
 
 /** Top podcasts from the store; loads them (cache first) the first time they are needed. */
 export function useTopPodcasts(): Podcast[] | undefined {
-  const topPodcasts = useTopPodcastsState();
-  const setTopPodcasts = useSetTopPodcasts();
+  const { topPodcasts } = usePodcastsState();
+  const setState = useSetPodcastsState();
   const [failed, setFailed] = useState(false);
 
   useLoadingTask(!topPodcasts && !failed);
@@ -20,15 +20,20 @@ export function useTopPodcasts(): Podcast[] | undefined {
       return undefined;
     }
     const controller = new AbortController();
-    getTopPodcasts(controller.signal).then(setTopPodcasts, (error: unknown) => {
-      if (controller.signal.aborted) return;
-      logger.error('Could not load the top podcasts', error);
-      setFailed(true);
-    });
+    getTopPodcasts(controller.signal).then(
+      (loaded) => {
+        setState((state) => ({ ...state, topPodcasts: loaded }));
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return;
+        logger.error('Could not load the top podcasts', error);
+        setFailed(true);
+      },
+    );
     return () => {
       controller.abort();
     };
-  }, [topPodcasts, setTopPodcasts]);
+  }, [topPodcasts, setState]);
 
   return topPodcasts;
 }
