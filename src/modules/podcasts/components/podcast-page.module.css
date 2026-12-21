@@ -10,3 +10,10 @@
   flex-direction: column;
   gap: var(--space-lg);
 }
+
+/* Narrow screens: the sidebar goes above the content. */
+@media (width < 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

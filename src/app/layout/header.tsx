@@ -11,9 +11,11 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <Link to={routePaths.home} className={styles.title}>
-        Podcaster
-      </Link>
+      <h1 className={styles.heading}>
+        <Link to={routePaths.home} className={styles.title}>
+          Podcaster
+        </Link>
+      </h1>
       {/* The live region is always rendered so screen readers announce when loading starts. */}
       <div role="status" aria-live="polite" className={styles.indicator}>
         {isLoading && <Spinner label="Loading" />}

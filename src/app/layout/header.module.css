@@ -6,9 +6,13 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
-.title {
+.heading {
+  margin: 0;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
+}
+
+.title {
   color: var(--color-primary);
   text-decoration: none;
 }
