@@ -24,7 +24,7 @@ export function PodcastSidebar({ podcast }: { readonly podcast: Podcast }) {
       </div>
       {podcast.description && (
         <div className={styles.section}>
-          <h3 className={styles.label}>Description:</h3>
+          <p className={styles.label}>Description:</p>
           <p className={styles.description}>{podcast.description}</p>
         </div>
       )}
