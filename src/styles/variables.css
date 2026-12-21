@@ -10,6 +10,7 @@
   --color-on-primary: #fff;
   --color-text-muted: #6b7280;
   --color-border: #e5e7eb;
+  --color-row-alt: #f5f6f7;
 
   /* Typography */
   --font-family-base:
@@ -39,4 +40,6 @@
   --spinner-thickness: 3px;
   --card-image-size: 6.5rem;
   --card-image-overlap: 3.25rem;
+  --sidebar-width: 16rem;
+  --sidebar-image-size: 10rem;
 }

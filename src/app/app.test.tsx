@@ -17,8 +17,8 @@ const indicator = () => screen.getByRole('status');
 describe('App shell', () => {
   it.each([
     ['/', 'region', 'Podcasts'],
-    ['/podcast/42', 'heading', 'Podcast 42'],
-    ['/podcast/42/episode/7', 'heading', 'Episode 7'],
+    ['/podcast/42', 'heading', 'Episodes: 510'],
+    ['/podcast/42/episode/1000807749138', 'heading', "Unpacking NPR Music's song of the year"],
   ] as const)('renders the view for %s', async (path, role, name) => {
     renderApp(path);
 
@@ -29,7 +29,7 @@ describe('App shell', () => {
     renderApp('/podcast/42');
 
     expect(within(indicator()).getByText('Loading')).toBeInTheDocument();
-    await screen.findByRole('heading', { name: 'Podcast 42' });
+    await screen.findByRole('heading', { name: 'Episodes: 510' });
     await waitFor(() => {
       expect(indicator()).toBeEmptyDOMElement();
     });
@@ -37,7 +37,7 @@ describe('App shell', () => {
 
   it('goes back to the main view from the header title without reloading', async () => {
     const router = renderApp('/podcast/42');
-    await screen.findByRole('heading', { name: 'Podcast 42' });
+    await screen.findByRole('heading', { name: 'Episodes: 510' });
 
     await userEvent.click(screen.getByRole('link', { name: 'Podcaster' }));
 
@@ -70,5 +70,20 @@ describe('App shell', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Podcaster' })).toBeInTheDocument();
     expect(consoleError).toHaveBeenCalledWith('Unexpected error while showing the page', error);
+  });
+
+  it('shows the error screen for an episode that is not in the podcast', async () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    renderApp('/podcast/42/episode/0');
+
+    expect(
+      await screen.findByRole('heading', { name: 'Something went wrong' }),
+    ).toBeInTheDocument();
+    expect(consoleError).toHaveBeenCalledWith(
+      'Unexpected error while showing the page',
+      expect.objectContaining({ message: 'Episode 0 not found in podcast 42' }),
+    );
+    consoleError.mockRestore();
   });
 });

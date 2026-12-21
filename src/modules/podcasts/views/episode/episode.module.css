@@ -1,0 +1,28 @@
+.episode {
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+}
+
+.title {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Plain-text descriptions use line breaks instead of paragraphs. */
+.description {
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.description a {
+  color: var(--color-primary);
+}
+
+.audio {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-md);
+}
