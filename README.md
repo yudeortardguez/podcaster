@@ -218,6 +218,8 @@ it('asks the API only once a day', async () => {
 
 MSW fails any test that makes a request without a handler, so no test depends on Apple being up.
 
+CI also fails if coverage drops below 80 % (it is around 97 %) or if the code loaded on start-up grows past its size budget (about 100 KB gzipped today).
+
 **Next steps:** end-to-end tests with Playwright against the production build (reload on a deep URL, the cache with the real clock), and a scheduled test against the real Apple API to detect format changes.
 
 ## Workflow

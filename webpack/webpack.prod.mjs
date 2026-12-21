@@ -29,6 +29,13 @@ const config = merge(createCommonConfig({ production: true }), {
       chunkFilename: '[name].[contenthash:8].chunk.css',
     }),
   ],
+  // Size budget: the build fails if the code loaded on start-up grows past these limits.
+  performance: {
+    hints: 'error',
+    maxEntrypointSize: 350 * 1024,
+    maxAssetSize: 330 * 1024,
+    assetFilter: (file) => /\.(js|css)$/.test(file),
+  },
   optimization: {
     minimize: true,
     minimizer: ['...', new CssMinimizerPlugin()],
