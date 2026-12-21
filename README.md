@@ -1,5 +1,7 @@
 # Podcaster
 
+[![CI](https://github.com/yudeortardguez/podcaster/actions/workflows/ci.yml/badge.svg)](https://github.com/yudeortardguez/podcaster/actions/workflows/ci.yml)
+
 Single page application to browse and listen to the top 100 music podcasts from Apple.
 
 **Live demo:** <https://podcaster-sable.vercel.app>
@@ -171,6 +173,10 @@ The challenge asks to render it interpreted, not escaped. Rendering external HTM
 - Semantic HTML: a real `<table>` for episodes, `<aside>` for the sidebar, `<output>` for the podcast count and a live region for the indicator. No axe violations on the three views.
 - Images have `width` and `height` to avoid layout shifts, and the 100 images of the main view are lazy-loaded.
 - The challenge only targets desktop Chrome, but the layout also works on small screens.
+
+### Security headers
+
+`vercel.json` adds a Content Security Policy: scripts and styles only from the app itself, data only from Apple, no plugins and no framing. Together with DOMPurify, a script injected in an episode description could not run. It also sets `nosniff`, `Referrer-Policy` and `Permissions-Policy`, and caches the hashed JS and CSS files for a year.
 
 ### Not done on purpose
 
