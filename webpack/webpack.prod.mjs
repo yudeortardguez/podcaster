@@ -36,9 +36,11 @@ const config = merge(createCommonConfig({ production: true }), {
     splitChunks: {
       chunks: 'all',
       cacheGroups: {
+        // Only the libraries needed on start-up; the rest stay with the view that uses them.
         vendors: {
           test: /[\\/]node_modules[\\/]/,
           name: 'vendors',
+          chunks: 'initial',
           priority: -10,
         },
       },
