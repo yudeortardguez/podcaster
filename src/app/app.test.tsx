@@ -16,13 +16,13 @@ const indicator = () => screen.getByRole('status');
 
 describe('App shell', () => {
   it.each([
-    ['/', 'Podcasts'],
-    ['/podcast/42', 'Podcast 42'],
-    ['/podcast/42/episode/7', 'Episode 7'],
-  ])('renders the view for %s', async (path, heading) => {
+    ['/', 'region', 'Podcasts'],
+    ['/podcast/42', 'heading', 'Podcast 42'],
+    ['/podcast/42/episode/7', 'heading', 'Episode 7'],
+  ] as const)('renders the view for %s', async (path, role, name) => {
     renderApp(path);
 
-    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+    expect(await screen.findByRole(role, { name })).toBeInTheDocument();
   });
 
   it('shows the indicator while the view is loading and hides it afterwards', async () => {
@@ -41,7 +41,7 @@ describe('App shell', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'Podcaster' }));
 
-    expect(await screen.findByRole('heading', { name: 'Podcasts' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Podcasts' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/');
   });
 
