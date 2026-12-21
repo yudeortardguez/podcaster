@@ -12,6 +12,8 @@ beforeAll(() => {
 
 afterEach(() => {
   server.resetHandlers();
+  // eslint-disable-next-line no-restricted-globals -- every test starts with an empty cache
+  localStorage.clear();
   cleanup();
 });
 
